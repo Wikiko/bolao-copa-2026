@@ -1,0 +1,14 @@
+<%- include('../partials/header', { title }) %>
+<section class="card narrow">
+  <h1>Admin</h1>
+  <p class="muted">Informe o PIN para gerenciar o bolao.</p>
+  <% if (error) { %>
+    <p class="error"><%= error %></p>
+  <% } %>
+  <form method="post" action="/admin/login" class="form">
+    <label for="pin">PIN</label>
+    <input id="pin" name="pin" type="password" inputmode="numeric" required />
+    <button class="button" type="submit">Entrar</button>
+  </form>
+</section>
+<%- include('../partials/footer') %>

@@ -1,0 +1,143 @@
+:root {
+  color-scheme: light;
+  --bg: #f4f0e8;
+  --ink: #17211b;
+  --muted: #68746d;
+  --card: #ffffff;
+  --accent: #176b3a;
+  --accent-dark: #0f4e2a;
+  --danger: #a72e2e;
+  --border: #ded7ca;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f8f4eb, var(--bg));
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+a {
+  color: inherit;
+}
+
+.site-header {
+  align-items: center;
+  background: var(--ink);
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  padding: 1rem clamp(1rem, 5vw, 4rem);
+}
+
+.brand {
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.site-header nav a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.container {
+  margin: 0 auto;
+  max-width: 1040px;
+  padding: 2rem 1rem;
+}
+
+.hero {
+  padding: 2rem 0;
+}
+
+.hero h1,
+.card h1,
+.card h2 {
+  margin-top: 0;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 12px 28px rgba(23, 33, 27, 0.08);
+  padding: 1.25rem;
+}
+
+.narrow {
+  margin: 2rem auto;
+  max-width: 420px;
+}
+
+.grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.link-card {
+  text-decoration: none;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.success {
+  border-color: rgba(23, 107, 58, 0.35);
+}
+
+.error {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.form {
+  display: grid;
+  gap: 0.75rem;
+}
+
+input {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font: inherit;
+  padding: 0.75rem;
+}
+
+.button {
+  background: var(--accent);
+  border: 0;
+  border-radius: 999px;
+  color: #fff;
+  cursor: pointer;
+  display: inline-block;
+  font-weight: 800;
+  padding: 0.75rem 1rem;
+  text-align: center;
+  text-decoration: none;
+}
+
+.button:hover {
+  background: var(--accent-dark);
+}
+
+@media (max-width: 640px) {
+  .site-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+}

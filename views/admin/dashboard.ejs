@@ -1,0 +1,22 @@
+<%- include('../partials/header', { title }) %>
+<section class="hero">
+  <p class="eyebrow">Area administrativa</p>
+  <h1>Admin do Bolao</h1>
+  <p>Use esta area para configurar valores, jogos e acompanhar palpites.</p>
+</section>
+
+<section class="grid">
+  <a class="card link-card" href="/admin/configuracoes">
+    <h2>Configuracoes</h2>
+    <p>Valor padrao do palpite.</p>
+  </a>
+  <a class="card link-card" href="/admin/jogos">
+    <h2>Jogos</h2>
+    <p>Cadastro de jogos e times.</p>
+  </a>
+  <a class="card link-card" href="/admin/palpites">
+    <h2>Palpites</h2>
+    <p>Consulta e pagamentos.</p>
+  </a>
+</section>
+<%- include('../partials/footer') %>

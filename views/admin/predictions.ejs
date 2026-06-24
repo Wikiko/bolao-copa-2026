@@ -1,0 +1,8 @@
+<%- include('../partials/header', { title }) %>
+<section class="card">
+  <h1>Palpites</h1>
+  <% if (predictions.length === 0) { %>
+    <p class="muted">Nenhum palpite registrado ainda.</p>
+  <% } %>
+</section>
+<%- include('../partials/footer') %>
