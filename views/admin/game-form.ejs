@@ -1,6 +1,57 @@
 <%- include('../partials/header', { title }) %>
 <section class="card">
-  <h1>Formulario de jogo</h1>
-  <p class="muted">Sera implementado na branch de jogos e times inline.</p>
+  <h1><%= title %></h1>
+
+  <% if (error) { %>
+    <p class="error"><%= error %></p>
+  <% } %>
+
+  <p class="muted">Ao editar um time existente, a mudanca aparece em todos os jogos que usam esse time.</p>
+
+  <form method="post" action="<%= action %>" class="form game-form">
+    <fieldset>
+      <legend>Time mandante</legend>
+      <%- include('../partials/team-fields', {
+        side: 'home',
+        label: 'mandante',
+        teams,
+        values,
+        defaultMode: values.homeTeamMode || 'existing'
+      }) %>
+    </fieldset>
+
+    <fieldset>
+      <legend>Time visitante</legend>
+      <%- include('../partials/team-fields', {
+        side: 'away',
+        label: 'visitante',
+        teams,
+        values,
+        defaultMode: values.awayTeamMode || 'existing'
+      }) %>
+    </fieldset>
+
+    <label for="startsAt">Horario do jogo</label>
+    <input id="startsAt" name="startsAt" type="datetime-local" required value="<%= values.startsAt || '' %>" />
+
+    <label for="predictionPrice">Valor do palpite</label>
+    <div class="money-field">
+      <span>R$</span>
+      <input
+        id="predictionPrice"
+        name="predictionPrice"
+        type="text"
+        inputmode="decimal"
+        required
+        value="<%= values.predictionPrice || '' %>"
+        placeholder="10,00"
+      />
+    </div>
+
+    <div class="actions-row">
+      <button class="button" type="submit">Salvar jogo</button>
+      <a class="button secondary" href="/admin/jogos">Cancelar</a>
+    </div>
+  </form>
 </section>
 <%- include('../partials/footer') %>

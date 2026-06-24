@@ -117,6 +117,82 @@ input {
   padding: 0.75rem;
 }
 
+select {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font: inherit;
+  padding: 0.75rem;
+}
+
+fieldset {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 1rem;
+}
+
+legend {
+  font-weight: 800;
+}
+
+.page-title,
+.actions-row,
+.teams-row {
+  align-items: center;
+  display: flex;
+  gap: 0.75rem;
+}
+
+.page-title {
+  justify-content: space-between;
+}
+
+.game-list,
+.game-form,
+.team-mode-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.game-item {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1rem;
+}
+
+.team-pill {
+  align-items: center;
+  display: inline-flex;
+  gap: 0.5rem;
+}
+
+.team-pill img {
+  border-radius: 999px;
+  height: 2rem;
+  object-fit: cover;
+  width: 2rem;
+}
+
+.flag-fallback {
+  align-items: center;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  display: inline-flex;
+  font-size: 0.75rem;
+  font-weight: 800;
+  height: 2rem;
+  justify-content: center;
+  width: 2rem;
+}
+
+.field-help {
+  font-size: 0.9rem;
+  margin: -0.5rem 0 0;
+}
+
 .money-field {
   align-items: center;
   display: flex;
@@ -144,10 +220,27 @@ input {
   background: var(--accent-dark);
 }
 
+.button.secondary {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--ink);
+}
+
+.button.secondary:hover {
+  background: var(--bg);
+}
+
 @media (max-width: 640px) {
   .site-header {
     align-items: flex-start;
     flex-direction: column;
     gap: 0.75rem;
+  }
+
+  .page-title,
+  .actions-row,
+  .teams-row {
+    align-items: flex-start;
+    flex-direction: column;
   }
 }

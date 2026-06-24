@@ -1,0 +1,41 @@
+<% const modeName = `${side}TeamMode`; %>
+<% const existingId = `${side}ExistingTeamId`; %>
+<% const newName = `${side}NewName`; %>
+<% const newFlagUrl = `${side}NewFlagUrl`; %>
+<% const editId = `${side}EditTeamId`; %>
+<% const editName = `${side}EditName`; %>
+<% const editFlagUrl = `${side}EditFlagUrl`; %>
+
+<div class="team-mode-grid">
+  <label>
+    <input type="radio" name="<%= modeName %>" value="existing" <%= defaultMode === 'existing' ? 'checked' : '' %> />
+    Usar time existente
+  </label>
+  <select name="<%= existingId %>" aria-label="Time <%= label %> existente">
+    <option value="">Selecione</option>
+    <% teams.forEach((team) => { %>
+      <option value="<%= team.id %>" <%= values[existingId] === team.id ? 'selected' : '' %>><%= team.name %></option>
+    <% }) %>
+  </select>
+
+  <label>
+    <input type="radio" name="<%= modeName %>" value="new" <%= defaultMode === 'new' ? 'checked' : '' %> />
+    Criar novo time
+  </label>
+  <input name="<%= newName %>" aria-label="Nome do novo time <%= label %>" placeholder="Nome do time" value="<%= values[newName] || '' %>" />
+  <input name="<%= newFlagUrl %>" aria-label="Bandeira do novo time <%= label %>" placeholder="URL direta da imagem ou caminho em public" value="<%= values[newFlagUrl] || '' %>" />
+  <p class="muted field-help">Use uma URL direta do arquivo da imagem, como .svg ou .png. Links de pagina, como Wikipedia, nao carregam como imagem.</p>
+
+  <label>
+    <input type="radio" name="<%= modeName %>" value="edit" <%= defaultMode === 'edit' ? 'checked' : '' %> />
+    Editar time existente
+  </label>
+  <select name="<%= editId %>" aria-label="Time <%= label %> para editar">
+    <option value="">Selecione</option>
+    <% teams.forEach((team) => { %>
+      <option value="<%= team.id %>" <%= values[editId] === team.id ? 'selected' : '' %>><%= team.name %></option>
+    <% }) %>
+  </select>
+  <input name="<%= editName %>" aria-label="Novo nome do time <%= label %>" placeholder="Novo nome" value="<%= values[editName] || '' %>" />
+  <input name="<%= editFlagUrl %>" aria-label="Nova bandeira do time <%= label %>" placeholder="Nova URL direta da imagem" value="<%= values[editFlagUrl] || '' %>" />
+</div>

@@ -1,8 +1,40 @@
 <%- include('../partials/header', { title }) %>
 <section class="card">
-  <h1>Jogos</h1>
+  <div class="page-title">
+    <h1>Jogos</h1>
+    <a class="button" href="/admin/jogos/novo">Novo jogo</a>
+  </div>
+
   <% if (games.length === 0) { %>
     <p class="muted">Nenhum jogo cadastrado ainda.</p>
+  <% } else { %>
+    <div class="game-list">
+      <% games.forEach((game) => { %>
+        <article class="game-item">
+          <div class="teams-row">
+            <span class="team-pill">
+              <img src="<%= game.homeTeam.flagUrl %>" alt="Bandeira <%= game.homeTeam.name %>" onerror="this.hidden=true; this.nextElementSibling.hidden=false" />
+              <span class="flag-fallback" hidden><%= game.homeTeam.name.slice(0, 2).toUpperCase() %></span>
+              <%= game.homeTeam.name %>
+            </span>
+            <strong>vs</strong>
+            <span class="team-pill">
+              <img src="<%= game.awayTeam.flagUrl %>" alt="Bandeira <%= game.awayTeam.name %>" onerror="this.hidden=true; this.nextElementSibling.hidden=false" />
+              <span class="flag-fallback" hidden><%= game.awayTeam.name.slice(0, 2).toUpperCase() %></span>
+              <%= game.awayTeam.name %>
+            </span>
+          </div>
+          <p class="muted"><%= game.startsAtFormatted %> · <%= game.priceFormatted %> · <%= game.statusLabel %></p>
+          <div class="actions-row">
+            <a class="button secondary" href="/admin/jogos/<%= game.id %>/editar">Editar</a>
+            <form method="post" action="/admin/jogos/<%= game.id %>/status">
+              <input type="hidden" name="status" value="<%= game.nextStatus %>" />
+              <button class="button secondary" type="submit"><%= game.statusActionLabel %></button>
+            </form>
+          </div>
+        </article>
+      <% }) %>
+    </div>
   <% } %>
 </section>
 <%- include('../partials/footer') %>

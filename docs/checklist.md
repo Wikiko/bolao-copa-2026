@@ -180,34 +180,34 @@ Como verificar:
 
 Checklist da branch:
 
-- [ ] Criar ou completar service de times.
-- [ ] Criar ou completar service de jogos.
-- [ ] Permitir listar times existentes para selecao no formulario de jogo.
-- [ ] Permitir cadastrar time mandante inline com nome e bandeira.
-- [ ] Permitir cadastrar time visitante inline com nome e bandeira.
-- [ ] Permitir editar time inline.
-- [ ] Mostrar aviso ao editar time existente informando impacto global.
-- [ ] Nao permitir deletar time inline no MVP.
-- [ ] Criar tela admin para listar jogos.
-- [ ] Criar formulario admin para cadastrar jogo.
-- [ ] Carregar valor padrao automaticamente ao abrir formulario de novo jogo.
-- [ ] Permitir valor especifico por jogo.
-- [ ] Validar nome do time obrigatorio ao criar time inline.
-- [ ] Validar URL ou caminho da bandeira obrigatorio ao criar time inline.
-- [ ] Validar time mandante obrigatorio.
-- [ ] Validar time visitante obrigatorio.
-- [ ] Validar que os dois times sejam diferentes.
-- [ ] Validar horario obrigatorio.
-- [ ] Validar valor do palpite maior ou igual a zero.
-- [ ] Implementar edicao de jogo.
-- [ ] Implementar abertura e fechamento de palpites.
-- [ ] Criar testes unitarios e/ou integracao do cadastro inline de time.
-- [ ] Testar criacao de jogo com valor padrao.
-- [ ] Testar criacao de jogo com valor especifico.
-- [ ] Testar criacao de jogo criando times inline.
-- [ ] Testar edicao inline de time existente.
-- [ ] Criar teste e2e para fluxo admin de cadastrar jogo criando times inline.
-- [ ] Criar validacao Playwright do cadastro de jogo com times inline.
+- [x] Criar ou completar service de times.
+- [x] Criar ou completar service de jogos.
+- [x] Permitir listar times existentes para selecao no formulario de jogo.
+- [x] Permitir cadastrar time mandante inline com nome e bandeira.
+- [x] Permitir cadastrar time visitante inline com nome e bandeira.
+- [x] Permitir editar time inline.
+- [x] Mostrar aviso ao editar time existente informando impacto global.
+- [x] Nao permitir deletar time inline no MVP.
+- [x] Criar tela admin para listar jogos.
+- [x] Criar formulario admin para cadastrar jogo.
+- [x] Carregar valor padrao automaticamente ao abrir formulario de novo jogo.
+- [x] Permitir valor especifico por jogo.
+- [x] Validar nome do time obrigatorio ao criar time inline.
+- [x] Validar URL ou caminho da bandeira obrigatorio ao criar time inline.
+- [x] Validar time mandante obrigatorio.
+- [x] Validar time visitante obrigatorio.
+- [x] Validar que os dois times sejam diferentes.
+- [x] Validar horario obrigatorio.
+- [x] Validar valor do palpite maior ou igual a zero.
+- [x] Implementar edicao de jogo.
+- [x] Implementar abertura e fechamento de palpites.
+- [x] Criar testes unitarios e/ou integracao do cadastro inline de time.
+- [x] Testar criacao de jogo com valor padrao.
+- [x] Testar criacao de jogo com valor especifico.
+- [x] Testar criacao de jogo criando times inline.
+- [x] Testar edicao inline de time existente.
+- [x] Criar teste e2e para fluxo admin de cadastrar jogo criando times inline.
+- [x] Criar validacao Playwright do cadastro de jogo com times inline.
 
 ## Branch Paralela - `feature/01-palpites-dominio`
 
