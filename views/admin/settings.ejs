@@ -1,7 +1,31 @@
 <%- include('../partials/header', { title }) %>
 <section class="card">
   <h1>Configuracoes</h1>
-  <p>Valor padrao atual: R$ <%= defaultPrice %></p>
-  <p class="muted">A edicao sera implementada na branch de configuracoes.</p>
+  <p>Valor padrao atual: <%= defaultPrice %></p>
+
+  <% if (saved) { %>
+    <p class="success">Configuracoes salvas.</p>
+  <% } %>
+
+  <% if (error) { %>
+    <p class="error"><%= error %></p>
+  <% } %>
+
+  <form method="post" action="/admin/configuracoes" class="form">
+    <label for="defaultPrice">Valor padrao do palpite</label>
+    <div class="money-field">
+      <span>R$</span>
+      <input
+        id="defaultPrice"
+        name="defaultPrice"
+        type="text"
+        inputmode="decimal"
+        required
+        value="<%= defaultPriceInput %>"
+        placeholder="10,00"
+      />
+    </div>
+    <button class="button" type="submit">Salvar configuracoes</button>
+  </form>
 </section>
 <%- include('../partials/footer') %>

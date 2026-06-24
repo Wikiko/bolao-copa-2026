@@ -117,6 +117,16 @@ input {
   padding: 0.75rem;
 }
 
+.money-field {
+  align-items: center;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.money-field input {
+  max-width: 10rem;
+}
+
 .button {
   background: var(--accent);
   border: 0;

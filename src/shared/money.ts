@@ -1,5 +1,5 @@
 export function parseReaisToCents(value: string | number): number {
-  const normalized = String(value).trim().replace('.', '').replace(',', '.');
+  const normalized = String(value).trim().replace(/\./g, '').replace(',', '.');
   const parsed = Number(normalized);
 
   if (!Number.isFinite(parsed) || parsed < 0) {

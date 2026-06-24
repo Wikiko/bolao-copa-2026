@@ -134,17 +134,17 @@ Como verificar:
 
 Checklist da branch:
 
-- [ ] Criar ou completar service de configuracoes.
-- [ ] Garantir criacao automatica de configuracao inicial quando nao existir registro.
-- [ ] Implementar leitura do valor padrao.
-- [ ] Implementar atualizacao do valor padrao.
-- [ ] Criar tela admin de configuracoes.
-- [ ] Criar testes unitarios para conversao de reais para centavos.
-- [ ] Criar testes unitarios para conversao de centavos para reais.
-- [ ] Criar testes de integracao para leitura do valor padrao.
-- [ ] Criar testes de integracao para atualizacao do valor padrao.
-- [ ] Criar teste e2e da tela de configuracoes.
-- [ ] Criar validacao Playwright da tela de configuracoes.
+- [x] Criar ou completar service de configuracoes.
+- [x] Garantir criacao automatica de configuracao inicial quando nao existir registro.
+- [x] Implementar leitura do valor padrao.
+- [x] Implementar atualizacao do valor padrao.
+- [x] Criar tela admin de configuracoes.
+- [x] Criar testes unitarios para conversao de reais para centavos.
+- [x] Criar testes unitarios para conversao de centavos para reais.
+- [x] Criar testes de integracao para leitura do valor padrao.
+- [x] Criar testes de integracao para atualizacao do valor padrao.
+- [x] Criar teste e2e da tela de configuracoes.
+- [x] Criar validacao Playwright da tela de configuracoes.
 
 ## Branch Paralela - `feature/01-jogos-times-inline`
 
