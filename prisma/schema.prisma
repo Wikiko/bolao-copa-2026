@@ -1,0 +1,75 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model AppSetting {
+  id                          String   @id @default(uuid())
+  defaultPredictionPriceCents Int      @default(1000)
+  createdAt                   DateTime @default(now())
+  updatedAt                   DateTime @updatedAt
+}
+
+model Team {
+  id      String @id @default(uuid())
+  name    String
+  flagUrl String
+
+  homeGames Game[] @relation("HomeTeam")
+  awayGames Game[] @relation("AwayTeam")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Game {
+  id                   String     @id @default(uuid())
+  homeTeamId           String
+  awayTeamId           String
+  startsAt             DateTime
+  predictionPriceCents Int
+  status               String     @default("OPEN")
+
+  homeTeam Team @relation("HomeTeam", fields: [homeTeamId], references: [id])
+  awayTeam Team @relation("AwayTeam", fields: [awayTeamId], references: [id])
+
+  predictions Prediction[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Participant {
+  id             String @id @default(uuid())
+  name           String
+  normalizedName String @unique
+  phone          String?
+
+  predictions Prediction[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Prediction {
+  id            String @id @default(uuid())
+  participantId String
+  gameId        String
+
+  homeScore Int
+  awayScore Int
+
+  paid Boolean @default(false)
+
+  participant Participant @relation(fields: [participantId], references: [id])
+  game        Game        @relation(fields: [gameId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([participantId, gameId])
+}

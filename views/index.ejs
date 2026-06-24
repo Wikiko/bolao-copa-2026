@@ -1,0 +1,14 @@
+<%- include('partials/header', { title }) %>
+<section class="hero">
+  <p class="eyebrow">Bolao da familia</p>
+  <h1>Palpites da Copa de 2026</h1>
+  <p>Os jogos aparecerao aqui assim que forem cadastrados pelo admin.</p>
+</section>
+
+<section class="card">
+  <h2>Jogos abertos</h2>
+  <% if (games.length === 0) { %>
+    <p class="muted">Ainda nao ha jogos abertos para palpite.</p>
+  <% } %>
+</section>
+<%- include('partials/footer') %>
